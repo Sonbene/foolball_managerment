@@ -53,19 +53,22 @@ Hệ thống được thiết kế theo mô hình **3-tier serverless nhẹ** (S
 ## 2. Cấu trúc thư mục dự án
 
 ```
-soccer_Managerment/
-├── index.html                  # Shell ứng dụng (Login, Setup, App Layout, Modals)
-├── css/
-│   └── style.css               # Dark theme (#111318, #191D25, #202630, #32CD70) + Responsive
-├── js/
-│   ├── api.js                  # HTTP client giao tiếp Google Apps Script + cấu hình Endpoint
-│   ├── app.js                  # Router, State toàn cục, Dashboard, Toast, Modal, Sidebar
-│   ├── auth.js                 # Đăng nhập, Đăng xuất, Setup Admin ban đầu, Phân quyền UI
-│   ├── players.js              # Quản lý cầu thủ (CRUD, tìm kiếm, lọc vị trí, hồ sơ chi tiết)
-│   ├── ranking.js              # Bảng xếp hạng, chấm điểm 7 tiêu chí, SVG Radar Chart
-│   ├── lineup.js               # Sân 7 người (2-3-1, 3-2-1, 2-1-2-1, 3-1-2), Kéo-thả & Chạm-chọn
-│   ├── finance.js              # Thu chi quỹ đội, bộ lọc tháng/loại, nhật ký kiểm toán (Audit Log)
-│   └── settings.js             # Cài đặt đội bóng, trọng số vị trí, quản lý tài khoản (Admin)
+football-team-manager/
+├── frontend/
+│   ├── index.html              # Shell ứng dụng (Login, Setup, App Layout, Modals)
+│   ├── css/
+│   │   └── style.css           # Dark theme (#111318, #191D25, #202630, #32CD70) + Responsive
+│   ├── js/
+│   │   ├── api.js              # HTTP client tập trung giao tiếp Google Apps Script (DEFAULT_API_URL)
+│   │   ├── app.js              # Router, State toàn cục, Dashboard, Toast, Modal, Sidebar
+│   │   ├── auth.js             # Đăng nhập, Đăng xuất, Setup Admin ban đầu, Phân quyền UI
+│   │   ├── players.js          # Quản lý cầu thủ (CRUD, tìm kiếm, lọc vị trí, hồ sơ chi tiết)
+│   │   ├── ranking.js          # Bảng xếp hạng, chấm điểm 7 tiêu chí, SVG Radar Chart
+│   │   ├── lineup.js           # Sân 7 người (2-3-1, 3-2-1, 2-1-2-1, 3-1-2), Kéo-thả & Chạm-chọn
+│   │   ├── finance.js          # Thu chi quỹ đội, bộ lọc tháng/loại, nhật ký kiểm toán (Audit Log)
+│   │   └── settings.js         # Cài đặt đội bóng, trọng số vị trí, quản lý tài khoản (Admin)
+│   └── assets/
+│       └── crest.svg           # Biểu trưng đội bóng & favicon
 ├── backend/
 │   ├── appsscript.json         # Manifest Google Apps Script
 │   ├── Code.gs                 # Entry point (doGet, doPost), API Router, Dashboard, Settings
@@ -76,9 +79,10 @@ soccer_Managerment/
 │   ├── Ranking.gs              # Ratings CRUD, Overall & Weighted Overall calculation
 │   ├── Lineup.gs               # Lineups & LineupPlayers batch sync, Duplicate player guard
 │   └── Finance.gs              # Transactions CRUD, Cancel with AuditLog, Balance computation
-└── docs/
-    ├── ARCHITECTURE.md         # Tài liệu kiến trúc & Database Schema
-    └── DEPLOYMENT.md           # Hướng dẫn triển khai từng bước từ A-Z
+├── docs/
+│   └── ARCHITECTURE.md         # Tài liệu kiến trúc & Database Schema
+├── .gitignore                  # Loại trừ file nhạy cảm, dữ liệu cá nhân, file tạm
+└── README.md                   # Hướng dẫn chi tiết triển khai & sử dụng
 ```
 
 ---

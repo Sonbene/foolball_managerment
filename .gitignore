@@ -1,0 +1,41 @@
+# Biến môi trường, bí mật & thông tin xác thực
+.env
+.env.*
+*.secret
+*.key
+*.pem
+secrets.json
+credentials*.json
+*service-account*.json
+config.local.js
+
+# Google Apps Script CLI (clasp) cá nhân
+.clasprc.json
+.clasp.json
+
+# Dữ liệu xuất, bản sao lưu database & dữ liệu thành viên
+*.csv
+*.xlsx
+*.xls
+exports/
+backups/
+database-backup*
+
+# Log & file tạm
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# Hệ điều hành & IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Thư mục phụ thuộc nếu phát sinh
+node_modules/
+

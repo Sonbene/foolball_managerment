@@ -7,10 +7,8 @@
 window.FTM = window.FTM || {};
 
 (function () {
-  // Cấu hình URL Google Apps Script Web App tại một vị trí duy nhất.
-  // Sau khi Deploy trên Google Apps Script, dán URL vào đây trước khi đưa lên hosting,
-  // hoặc cấu hình trực tiếp trên giao diện Đăng nhập / Settings.
-  const DEFAULT_API_URL = '';
+  // Đọc URL từ file cấu hình tập trung frontend/js/config.js (hoặc gán trực tiếp tại đây).
+  const DEFAULT_API_URL = (window.FTM_CONFIG && window.FTM_CONFIG.API_URL) || '';
 
   const STORAGE_KEY_URL = 'ftm_api_url';
   const STORAGE_KEY_TOKEN = 'ftm_auth_token';
